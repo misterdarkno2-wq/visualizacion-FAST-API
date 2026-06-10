@@ -22,9 +22,9 @@ PARA AGREGAR UNA NUEVA TABLA:
 """
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-
-from rutas import alumnos
+from fastapi.middleware.cors import CORSMiddleware  # <-- Importante para que funcione el CORS de abajo
+from rutas import alumnos     # Ya venía en la plantilla
+from rutas import productos   # <-- Cargamos tus rutas de productos
 
 # ─────────────────────────────────────────────
 #  Creación de la app
@@ -54,10 +54,7 @@ app.add_middleware(
 # ─────────────────────────────────────────────
 # Cada router agrupa los endpoints de una tabla o recurso
 app.include_router(alumnos.router)
-
-# Para agregar más tablas, repetí el patrón:
-# from rutas import productos
-# app.include_router(productos.router)
+app.include_router(productos.router)  # <-- Tus productos ahora se registran en el orden correcto
 
 
 # ─────────────────────────────────────────────
